@@ -283,38 +283,13 @@ export type Happening = {
 
 export const happenings: Happening[] = [
   {
-    slug: "wine-education-class-nov-17",
-    date: "2026-11-17",
-    kind: "Wine Class",
-    title: "Wine Education Class",
-    time: "6:30PM",
-    blurb:
-      "An evening through the list with the people who chose it. Seats are limited and booked through Resy.",
-    image: "eventWineDinner",
-    ticketed: true,
-    url: "https://resy.com/cities/cocoa-beach-fl/venues/rebellion-beachside-bar-and-bistro/events/wine-education-class-2026-11-17-6",
-  },
-  {
-    slug: "wine-education-class-nov-24",
-    date: "2026-11-24",
-    kind: "Wine Class",
-    title: "Wine Education Class",
-    time: "6:30PM",
-    blurb:
-      "An evening through the list with the people who chose it. Seats are limited and booked through Resy.",
-    image: "eventCocktailClass",
-    ticketed: true,
-    url: "https://resy.com/cities/cocoa-beach-fl/venues/rebellion-beachside-bar-and-bistro/events/wine-education-class-2026-11-24-6",
-  },
-  {
     slug: "bordeaux-wine-class-dec-01",
     date: "2026-12-01",
     kind: "Wine Class",
-    /* The restaurant's own title for it. Named rather than filed as another
-       "Wine Education Class": it is a one-off with a guest and a region, and
-       "Bordeaux" is the word anyone looking for this would search. The series
-       line — "an evening of wine, knowledge and a little rebellion" — is
-       theirs too, and reads better as the blurb than as part of the title. */
+    /* The restaurant's own title for this one. It opens a short Bordeaux
+       series — three more follow it — and Sylvain Boulet is named only here
+       because this is the only date the restaurant has named him for. If he
+       leads all four, the other three should say so too. */
     title: "Exploring Bordeaux with Sylvain Boulet",
     time: "6:30PM",
     blurb:
@@ -322,6 +297,42 @@ export const happenings: Happening[] = [
     image: "eventWineDinner",
     ticketed: true,
     url: "https://resy.com/cities/cocoa-beach-fl/venues/rebellion-beachside-bar-and-bistro/events/wine-education-class-2026-12-01-6",
+  },
+  {
+    slug: "bordeaux-wine-class-dec-03",
+    date: "2026-12-03",
+    kind: "Wine Class",
+    title: "Bordeaux Wine Education Class",
+    time: "6:30PM",
+    blurb:
+      "An evening of wine, knowledge and a little rebellion. Seats are limited and booked through Resy.",
+    image: "eventCocktailClass",
+    ticketed: true,
+    url: "https://resy.com/cities/cocoa-beach-fl/venues/rebellion-beachside-bar-and-bistro/events/bordeaux-wine-education-class-2026-12-03-6",
+  },
+  {
+    slug: "bordeaux-wine-class-dec-08",
+    date: "2026-12-08",
+    kind: "Wine Class",
+    title: "Bordeaux Wine Education Class",
+    time: "6:30PM",
+    blurb:
+      "An evening of wine, knowledge and a little rebellion. Seats are limited and booked through Resy.",
+    image: "eventWineDinner",
+    ticketed: true,
+    url: "https://resy.com/cities/cocoa-beach-fl/venues/rebellion-beachside-bar-and-bistro/events/bordeaux-wine-education-class-2026-12-08-6",
+  },
+  {
+    slug: "bordeaux-wine-class-dec-10",
+    date: "2026-12-10",
+    kind: "Wine Class",
+    title: "Bordeaux Wine Education Class",
+    time: "6:30PM",
+    blurb:
+      "An evening of wine, knowledge and a little rebellion. Seats are limited and booked through Resy.",
+    image: "eventCocktailClass",
+    ticketed: true,
+    url: "https://resy.com/cities/cocoa-beach-fl/venues/rebellion-beachside-bar-and-bistro/events/bordeaux-wine-education-class-2026-12-10-6",
   },
 ];
 
