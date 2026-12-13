@@ -471,17 +471,19 @@ export const eventReplyTime = {
 };
 
 /**
- * The Wine Room's numbers, waiting on Michelle.
+ * The Wine Room's numbers, as Michelle confirmed them on Dec 13, 2026.
  *
- * Fill each value in as she confirms it, e.g. `value: "Up to 40"`. A fact with
- * no value stays off the site entirely: an unconfirmed capacity is worse than
- * none, because it is the number a planner commits to.
+ * A fact with no value stays off the site entirely: an unconfirmed capacity is
+ * worse than none, because it is the number a planner commits to. The buyout's
+ * standing count (about 150) waits on her final occupancy check, so it is not
+ * listed yet.
  */
 export const venueCapacity: { label: string; value: string | null }[] = [
-  { label: "Seated", value: null },
-  { label: "Standing", value: null },
-  { label: "Full buyout", value: null },
-  { label: "F&B minimum", value: null },
+  { label: "Seated", value: "Up to 40" },
+  { label: "Standing", value: "Up to 60" },
+  { label: "Saturday minimum", value: "$2,500" },
+  { label: "Full buyout", value: "Up to 100 seated" },
+  { label: "Buyout minimum", value: "$8,000" },
 ];
 
 const confirmedCapacity = venueCapacity.filter(
@@ -506,11 +508,11 @@ export const venueFacts: { label: string; value: string }[] = [
 
 /** Grid columns for the facts row at `sm` and up, so three facts don't leave a hole. */
 export const venueFactsCols =
-  venueFacts.length <= 3
-    ? "sm:grid-cols-3"
-    : venueFacts.length === 4
-      ? "sm:grid-cols-4"
-      : "sm:grid-cols-3 lg:grid-cols-5";
+  venueFacts.length === 4
+    ? "sm:grid-cols-4"
+    : venueFacts.length === 5
+      ? "sm:grid-cols-3 lg:grid-cols-5"
+      : "sm:grid-cols-3";
 
 /** Blueprint §09 — the bottle shop opens as a merchant's edit, not a catalog. */
 export const collections = [
@@ -575,10 +577,20 @@ export { images };
 
 /** Private-events proof points — the table beside the enquiry copy. */
 export const eventProof = [
-  { label: "Layouts", value: "Long table, rounds, standing, or split" },
-  { label: "AV", value: "Screen, house sound, microphone on request" },
+  {
+    label: "Layouts",
+    value: "Seated dinner, family-style, limited menu or cocktail reception",
+  },
+  {
+    label: "AV",
+    value: "Ask about AV for presentations, meetings or celebrations",
+  },
   { label: "Access", value: "Step-free entry and accessible restrooms" },
-  { label: "Parking", value: "On-site lot plus street parking" },
+  {
+    label: "Parking",
+    value: "Public parking, with a garage one block south",
+  },
+  { label: "Setting", value: "About two blocks from the ocean" },
 ];
 
 /** The three things the Story page stands on (blueprint §03). */
