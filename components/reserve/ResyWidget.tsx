@@ -91,6 +91,9 @@ function trackReservationStart(booking: BookingKey) {
 export function ResyWidget({ booking }: { booking: BookingKey }) {
   const config = reservations.bookings[booking];
   const mountRef = useRef<HTMLDivElement>(null);
+  // One start per page view. A visitor who opens the booking window, closes it
+  // and opens it again is still one person starting one booking.
+  const startedRef = useRef(false);
   const [failed, setFailed] = useState(false);
   const search = useSearchString();
 
@@ -101,10 +104,41 @@ export function ResyWidget({ booking }: { booking: BookingKey }) {
 
   useEffect(() => {
     if (!canEmbed) return;
-    const mount = mountRef.current;
-    if (!mount) return;
+    const wrapper = mountRef.current;
+    if (!wrapper) return;
 
     let cancelled = false;
+
+    // Resy gets a node React never renders. With `replace: true` the embed
+    // swaps the element it is handed for its own button, and a React onClick
+    // on that element goes with it, which is how the old click handler could
+    // count nothing. The wrapper stays ours, so its listeners survive
+    // whatever Resy does inside it.
+    const mount = document.createElement("div");
+    wrapper.appendChild(mount);
+
+    const start = () => {
+      if (startedRef.current) return;
+      startedRef.current = true;
+      trackReservationStart(booking);
+    };
+
+    // A click on Resy's button, in the capture phase so nothing inside the
+    // embed can stop it reaching us.
+    wrapper.addEventListener("click", start, true);
+
+    // A click that lands inside an iframe never reaches this document. What
+    // does happen is that the window loses focus to that iframe, so a blur
+    // with focus inside the wrapper is the same click, seen from outside.
+    const onBlur = () => {
+      window.setTimeout(() => {
+        const active = document.activeElement;
+        if (active instanceof HTMLIFrameElement && wrapper.contains(active)) {
+          start();
+        }
+      }, 0);
+    };
+    window.addEventListener("blur", onBlur);
 
     const mountWidget = () => {
       if (cancelled || !window.resyWidget) return;
@@ -122,9 +156,18 @@ export function ResyWidget({ booking }: { booking: BookingKey }) {
       }
     };
 
+    const unlisten = () => {
+      wrapper.removeEventListener("click", start, true);
+      window.removeEventListener("blur", onBlur);
+    };
+
     if (window.resyWidget) {
       mountWidget();
-      return;
+      return () => {
+        cancelled = true;
+        unlisten();
+        wrapper.replaceChildren();
+      };
     }
 
     // Load the embed lazily, and only on a page that actually books.
@@ -143,16 +186,18 @@ export function ResyWidget({ booking }: { booking: BookingKey }) {
     return () => {
       cancelled = true;
       script.removeEventListener("load", mountWidget);
+      unlisten();
+      wrapper.replaceChildren();
     };
-  }, [canEmbed, config.venueId, config.apiKey]);
+  }, [canEmbed, config.venueId, config.apiKey, booking]);
 
   // 1. Live widget. If the script fails to load we fall through to the link or
-  //    phone below rather than leaving an empty box.
+  //    phone below rather than leaving an empty box. React renders this wrapper
+  //    empty and never touches its contents; the effect above owns them.
   if (canEmbed && !failed) {
     return (
       <div
         ref={mountRef}
-        onClick={() => trackReservationStart(booking)}
         className="min-h-[420px] w-full"
       />
     );

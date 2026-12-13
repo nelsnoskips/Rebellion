@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { images, occasions, venueFacts } from "@/lib/site";
+import { images, occasions, venueFacts, venueFactsCols } from "@/lib/site";
 import { Reveal } from "@/components/ui/Reveal";
 import { Bloom, BrushRule, Deckle, InkSplatter } from "@/components/ui/Artwork";
 
@@ -40,7 +40,7 @@ export function PrivateEventsReveal() {
           </Reveal>
 
           <Reveal index={1}>
-            <dl className="mt-9 grid grid-cols-2 gap-x-8 gap-y-6 border-t border-bone/20 pt-8 sm:grid-cols-4">
+            <dl className={`mt-9 grid grid-cols-2 gap-x-8 gap-y-6 border-t border-bone/20 pt-8 ${venueFactsCols}`}>
               {venueFacts.map((f) => (
                 <div key={f.label}>
                   <dt className="micro text-bone/55">{f.label}</dt>

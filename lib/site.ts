@@ -458,13 +458,59 @@ export const occasions = [
   { title: "Full Buyouts", line: "The whole building, exactly your way." },
 ];
 
-/* PLACEHOLDER — capacities and minimums require the venue walkthrough. */
-export const venueFacts = [
-  { label: "Seated", value: "Up to 60" },
-  { label: "Standing", value: "Up to 90" },
-  { label: "Full buyout", value: "Up to 150" },
-  { label: "Response time", value: "Same business day" },
+/**
+ * How fast an event enquiry gets an answer. One promise, used everywhere the
+ * site makes it (the facts row, the enquiry section, the FAQ), so the pages
+ * can no longer disagree with each other.
+ */
+export const eventReplyTime = {
+  /** For the facts row. */
+  short: "Next business day",
+  /** For the end of a sentence: "we will reply …". */
+  sentence: "by the end of the next business day",
+};
+
+/**
+ * The Wine Room's numbers, waiting on Michelle.
+ *
+ * Fill each value in as she confirms it, e.g. `value: "Up to 40"`. A fact with
+ * no value stays off the site entirely: an unconfirmed capacity is worse than
+ * none, because it is the number a planner commits to.
+ */
+export const venueCapacity: { label: string; value: string | null }[] = [
+  { label: "Seated", value: null },
+  { label: "Standing", value: null },
+  { label: "Full buyout", value: null },
+  { label: "F&B minimum", value: null },
 ];
+
+const confirmedCapacity = venueCapacity.filter(
+  (f): f is { label: string; value: string } => f.value !== null,
+);
+
+/**
+ * The facts row on the Private Events page and the homepage reveal.
+ *
+ * Until any capacity is confirmed, the row says what is already true (the same
+ * things the FAQ says) rather than showing guessed numbers.
+ */
+export const venueFacts: { label: string; value: string }[] = [
+  ...(confirmedCapacity.length > 0
+    ? confirmedCapacity
+    : [
+        { label: "Groups", value: "Small to full buyout" },
+        { label: "Menus", value: "Three set formats" },
+      ]),
+  { label: "Reply", value: eventReplyTime.short },
+];
+
+/** Grid columns for the facts row at `sm` and up, so three facts don't leave a hole. */
+export const venueFactsCols =
+  venueFacts.length <= 3
+    ? "sm:grid-cols-3"
+    : venueFacts.length === 4
+      ? "sm:grid-cols-4"
+      : "sm:grid-cols-3 lg:grid-cols-5";
 
 /** Blueprint §09 — the bottle shop opens as a merchant's edit, not a catalog. */
 export const collections = [
@@ -610,7 +656,7 @@ export const faqs: {
     link: {
       href: "mailto:michelle@rebellionwinebar.com?subject=Private%20event%20enquiry",
       text: "michelle@rebellionwinebar.com",
-      after: " and we will reply by the end of the next business day.",
+      after: ` and we will reply ${eventReplyTime.sentence}.`,
     },
   },
   {

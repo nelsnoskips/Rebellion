@@ -5,7 +5,16 @@ import { EventInquiry } from "@/components/events/EventInquiry";
 import { PageShell } from "@/components/site/PageShell";
 import { Reveal } from "@/components/ui/Reveal";
 import { Bloom } from "@/components/ui/Artwork";
-import { eventPackages, eventProof, images, occasions, site, venueFacts } from "@/lib/site";
+import {
+  eventPackages,
+  eventProof,
+  eventReplyTime,
+  images,
+  occasions,
+  site,
+  venueFacts,
+  venueFactsCols,
+} from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Private Events",
@@ -32,7 +41,7 @@ export default function PrivateEventsPage() {
         <Bloom variant="a" opacity={50} className="-top-36 -left-28 h-[500px] w-[540px] text-wash-coral" />
         <div className="relative mx-auto max-w-[1200px] px-6 py-16 md:px-10 lg:py-20">
           <Reveal>
-            <dl className="grid grid-cols-2 gap-x-8 gap-y-8 border-b border-rule pb-12 sm:grid-cols-4">
+            <dl className={`grid grid-cols-2 gap-x-8 gap-y-8 ${venueFactsCols}`}>
               {venueFacts.map((f) => (
                 <div key={f.label}>
                   <dt className="micro text-ink-mute">{f.label}</dt>
@@ -42,6 +51,20 @@ export default function PrivateEventsPage() {
                 </div>
               ))}
             </dl>
+            {/* The enquiry form sits at the foot of a long page. This puts it
+                one tap away for anyone who already knows they want the room. */}
+            <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 border-b border-rule pb-12">
+              <a
+                href="#enquire"
+                className="micro inline-flex bg-oxblood px-8 py-4 text-bone transition-colors duration-[var(--dur-micro)] hover:bg-[#8d343d]"
+              >
+                Plan your event
+              </a>
+              <p className="text-sm text-ink-mute">
+                Tell us the date and headcount. Michelle replies{" "}
+                {eventReplyTime.sentence}.
+              </p>
+            </div>
           </Reveal>
 
           <div className="grid gap-12 pt-14 lg:grid-cols-2 lg:gap-16">
@@ -73,10 +96,6 @@ export default function PrivateEventsPage() {
                   </div>
                 ))}
               </dl>
-              <p className="mt-6 text-xs text-ink-mute">
-                Capacities, minimums and amenities are placeholders pending the
-                venue walkthrough.
-              </p>
             </Reveal>
           </div>
         </div>
@@ -184,7 +203,7 @@ export default function PrivateEventsPage() {
               <a href={site.phoneHref} className="font-semibold text-oxblood underline underline-offset-4">
                 {site.phone}
               </a>
-              . We reply by the end of the next business day.
+              . We reply {eventReplyTime.sentence}.
             </p>
           </Reveal>
         </div>
