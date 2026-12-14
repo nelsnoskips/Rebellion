@@ -334,6 +334,42 @@ export const happenings: Happening[] = [
     ticketed: true,
     url: "https://resy.com/cities/cocoa-beach-fl/venues/rebellion-beachside-bar-and-bistro/events/bordeaux-wine-education-class-2026-12-10-6",
   },
+  {
+    slug: "sparkling-wine-class-dec-15",
+    date: "2026-12-15",
+    kind: "Wine Class",
+    title: "Sparkling Wine Education Class",
+    time: "6:30PM",
+    blurb:
+      "An evening of wine, knowledge and a little rebellion. Seats are limited and booked through Resy.",
+    image: "eventWineDinner",
+    ticketed: true,
+    url: "https://resy.com/cities/cocoa-beach-fl/venues/rebellion-beachside-bar-and-bistro/events/sparkling-wine-education-class-2026-12-15-6",
+  },
+  {
+    slug: "sparkling-wine-class-dec-17",
+    date: "2026-12-17",
+    kind: "Wine Class",
+    title: "Sparkling Wine Education Class",
+    time: "6:30PM",
+    blurb:
+      "An evening of wine, knowledge and a little rebellion. Seats are limited and booked through Resy.",
+    image: "eventCocktailClass",
+    ticketed: true,
+    url: "https://resy.com/cities/cocoa-beach-fl/venues/rebellion-beachside-bar-and-bistro/events/sparkling-wine-education-class-2026-12-17-6",
+  },
+  {
+    slug: "sparkling-wine-class-dec-22",
+    date: "2026-12-22",
+    kind: "Wine Class",
+    title: "Sparkling Wine Education Class",
+    time: "6:30PM",
+    blurb:
+      "An evening of wine, knowledge and a little rebellion. Seats are limited and booked through Resy.",
+    image: "eventWineDinner",
+    ticketed: true,
+    url: "https://resy.com/cities/cocoa-beach-fl/venues/rebellion-beachside-bar-and-bistro/events/sparkling-wine-education-class-2026-12-22-6",
+  },
 ];
 
 /**
