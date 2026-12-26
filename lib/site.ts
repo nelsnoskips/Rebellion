@@ -696,7 +696,7 @@ export const faqs: {
   },
   {
     q: "Where do I park?",
-    a: "There is an on-site lot, street parking on the surrounding blocks, and a parking garage one block south. Ride-share drop-off is at the front entrance.",
+    a: "Public parking is available on the surrounding blocks, and there is a parking garage about one block south. Ride-share drop-off is at the front entrance.",
   },
   {
     q: "Can you host a party of 30?",

@@ -70,3 +70,122 @@
   for = "/_next/static/*"
   [headers.values]
     cache-control = "public, max-age=31536000, immutable"
+
+# Addresses from the old WordPress site that people still reach: about 300
+# visits in the 30 days to 25 December 2026, every one landing on the 404 page.
+# Each goes to the closest page on this site. Event and calendar addresses go to
+# the homepage, not /happenings, so nobody arrives on an empty calendar between
+# seasons. Netlify matches these with or without a trailing slash.
+[[redirects]]
+  from = "/wp-content/uploads/RBBB-MENU-OCT24.pdf"
+  to = "/menus"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/happy-hour"
+  to = "/menus"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/specials"
+  to = "/menus"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/contact"
+  to = "/visit"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/contact-us"
+  to = "/visit"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/calendar"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/calendar/*"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/upcoming-events"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/live-music"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/tm-event"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/programs"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/events/*"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/event/*"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shows"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/tickets"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/winewalk"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/welcome"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/rebellioncantina"
+  to = "/"
+  status = 301
+  force = true
