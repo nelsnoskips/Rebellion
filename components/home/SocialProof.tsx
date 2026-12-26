@@ -1,27 +1,15 @@
 import { Reveal } from "@/components/ui/Reveal";
 import { Bloom, BrushRule, InkSplatter } from "@/components/ui/Artwork";
 
-/* PLACEHOLDER — replace with real, attributed guest and press language before
-   launch. Blueprint §07: selected review language, no generic logo wall. */
-const quotes = [
-  {
-    quote:
-      "The kind of place that ruins other restaurants for you. We came for one drink and left three hours later.",
-    source: "Guest review",
-  },
-  {
-    quote:
-      "A wine list with actual opinions, run by people who want you to find something new.",
-    source: "Local press",
-  },
-  {
-    quote:
-      "They hosted forty of us for a rehearsal dinner and made it feel like a private house party.",
-    source: "Event host",
-  },
-];
+/* Real, attributed guest and press language only (blueprint §07). The build
+   shipped with sample quotes here; they came off the live site on 26 Dec 2026
+   because they read as real reviews. Add genuine quotes, with the guest's or
+   outlet's permission, and the section shows again by itself. */
+const quotes: { quote: string; source: string }[] = [];
 
 export function SocialProof() {
+  if (quotes.length === 0) return null;
+
   return (
     <section className="paper-grain relative overflow-hidden bg-bone">
       <Bloom

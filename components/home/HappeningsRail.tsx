@@ -47,6 +47,10 @@ export function HappeningsRail() {
     el.scrollBy({ left: dir * Math.max(280, el.clientWidth * 0.6), behavior: "smooth" });
   };
 
+  // Nothing dated ahead: leave the rail off the homepage rather than show an
+  // empty strip. It comes back by itself when new dates go into lib/site.
+  if (upcoming.length === 0) return null;
+
   return (
     <section
       aria-labelledby="happenings-heading"

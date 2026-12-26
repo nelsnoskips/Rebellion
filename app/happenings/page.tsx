@@ -81,7 +81,35 @@ export default function HappeningsPage() {
       <div className="paper-grain relative overflow-hidden bg-bone">
         <Bloom variant="b" opacity={50} className="-top-36 -right-28 h-[500px] w-[540px] text-wash-violet" />
         <div className="relative mx-auto max-w-[1100px] px-6 py-16 md:px-10 lg:py-24">
-          <ul className="divide-y divide-rule border-y border-rule">
+          {upcoming.length === 0 ? (
+            <Reveal className="border-y border-rule py-14 text-center">
+              <p className="micro accent text-oxblood">Between seasons</p>
+              <h2 className="display-soft mx-auto mt-3 max-w-[22ch] text-3xl">
+                New dates are on the way
+              </h2>
+              <p className="mx-auto mt-4 max-w-[46ch] text-sm leading-relaxed">
+                The next run of classes, tastings and live music goes up here
+                first. Until then, the bistro and the bar keep their usual hours.
+              </p>
+              <div className="mt-8 flex flex-wrap justify-center gap-4">
+                <Link
+                  href="/reserve"
+                  className="micro border border-ink bg-ink px-6 py-3.5 text-bone transition-colors duration-[var(--dur-micro)] hover:bg-transparent hover:text-ink"
+                >
+                  Reserve a table
+                </Link>
+                <a
+                  href={site.social.instagram}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="micro border border-ink/25 px-6 py-3.5 transition-colors duration-[var(--dur-micro)] hover:border-ink hover:bg-ink hover:text-bone"
+                >
+                  Follow on Instagram
+                </a>
+              </div>
+            </Reveal>
+          ) : null}
+          <ul className={upcoming.length === 0 ? "hidden" : "divide-y divide-rule border-y border-rule"}>
             {upcoming.map((event, i) => {
               const date = eventDate(event.date);
               const img = images[event.image];
